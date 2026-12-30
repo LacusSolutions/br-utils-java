@@ -2,7 +2,7 @@
 
 Brazilian document utilities (CPF and CNPJ) for the JVM, published to Maven Central under the `solutions.lacus` namespace.
 
-> **Status:** early pre-release scaffold (`0.0.1`). Every package currently exports a placeholder `HelloWorld` class while the architecture and public APIs are defined.
+> **Status:** early pre-release scaffold (`0.0.x`). Every package currently exports a placeholder `HelloWorld` class while the architecture and public APIs are defined.
 
 ## Packages
 
@@ -21,7 +21,7 @@ Brazilian document utilities (CPF and CNPJ) for the JVM, published to Maven Cent
 | `solutions.lacus:cnpj-utils` | Utilities to deal with CNPJ (Brazilian Business Tax ID) |
 | `solutions.lacus:br-utils` | Utilities to deal with Brazilian documents (CPF and CNPJ) |
 
-All artifacts share the `0.0.1` pre-release version. Dependency direction follows the other BR Utils repositories:
+Each package is versioned independently. The parent POM (`solutions.lacus:br-utils-parent`) carries its own version for shared build configuration, and every package pins the exact version of each internal package it depends on. Dependency direction follows the other BR Utils repositories:
 
 ```text
 br-utils-commons → {cpf,cnpj}-dv, {cpf,cnpj}-fmt
@@ -62,9 +62,9 @@ Source lives under `packages/<pkg>/src/main/java`, tests under `packages/<pkg>/s
 
 ## Publishing
 
-The `solutions.lacus` namespace is verified in the Sonatype Central Portal. The `release` profile signs artifacts with GPG, and the `central-publishing-maven-plugin` uploads the whole reactor as one bundle to Maven Central with auto-publishing enabled.
+The `solutions.lacus` namespace is verified in the Sonatype Central Portal. The `release` profile signs artifacts with GPG, and the `central-publishing-maven-plugin` uploads the selected package as one bundle to Maven Central with auto-publishing enabled.
 
-Releases run manually through the `Release and Publish to Maven Central` GitHub Actions workflow (`.github/workflows/publish.yml`), which requires these repository secrets:
+Releases run manually, one package at a time, through the `Release and Publish to Maven Central` GitHub Actions workflow (`.github/workflows/publish.yml`), which requires these repository secrets:
 
 | Secret | Purpose |
 | ------ | ------- |
@@ -73,7 +73,15 @@ Releases run manually through the `Release and Publish to Maven Central` GitHub 
 | `MAVEN_GPG_PRIVATE_KEY` | ASCII-armored GPG private key for signing |
 | `MAVEN_GPG_PASSPHRASE` | Passphrase for the GPG key |
 
-To release a new version, update `<version>` in the root `pom.xml` and in every `<parent>` block under `packages/*/pom.xml`, commit the bump, and dispatch the workflow from `main`. The workflow verifies the tag `v<version>` does not exist, deploys, and then creates the GitHub Release.
+The workflow takes the package directory name under `packages/` (for example `cpf-val`, `commons`, or `br-utils`). It reads the artifactId, version, and parent coordinates from that package's POM; rejects `-SNAPSHOT` versions and existing tags; deploys only that module (including the parent POM in the same bundle when its exact version is not yet on Central); and creates a GitHub Release tagged `<artifactId>@<version>`.
+
+To release a package:
+
+1. Bump `<version>` in `packages/<pkg>/pom.xml`.
+2. If it adopts a newer version of an internal package, update that dependency's `<version>` in the package POM and publish the upstream package first.
+3. Commit and push to `main`, then dispatch the workflow with the package directory name.
+
+The parent POM version only changes when shared build configuration changes; update all packages' `<parent>` version in that case, and the next package release publishes the new parent POM automatically.
 
 ## License
 
