@@ -7,11 +7,12 @@
   <parent>
     <groupId>solutions.lacus</groupId>
     <artifactId>br-utils-parent</artifactId>
-    <version>0.0.1</version>
+    <version>0.0.2</version>
     <relativePath>../../pom.xml</relativePath>
   </parent>
 
   <artifactId>br-utils-commons</artifactId>
+  <version>0.0.1</version>
   <name>BR Utils - Commons</name>
   <description>Shared internals and utilities for the BR Utils packages</description>
 

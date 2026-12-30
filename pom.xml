@@ -6,7 +6,7 @@
 
   <groupId>solutions.lacus</groupId>
   <artifactId>br-utils-parent</artifactId>
-  <version>0.0.1</version>
+  <version>0.0.2</version>
   <packaging>pom</packaging>
 
   <name>BR Utils Java Parent</name>
@@ -69,67 +69,9 @@
   </properties>
 
   <dependencyManagement>
+    <!-- Only external build/test dependencies are managed here.
+         Internal package versions are pinned in each consuming package POM. -->
     <dependencies>
-      <dependency>
-        <groupId>solutions.lacus</groupId>
-        <artifactId>br-utils-commons</artifactId>
-        <version>${project.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>solutions.lacus</groupId>
-        <artifactId>cpf-dv</artifactId>
-        <version>${project.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>solutions.lacus</groupId>
-        <artifactId>cpf-fmt</artifactId>
-        <version>${project.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>solutions.lacus</groupId>
-        <artifactId>cpf-gen</artifactId>
-        <version>${project.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>solutions.lacus</groupId>
-        <artifactId>cpf-val</artifactId>
-        <version>${project.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>solutions.lacus</groupId>
-        <artifactId>cpf-utils</artifactId>
-        <version>${project.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>solutions.lacus</groupId>
-        <artifactId>cnpj-dv</artifactId>
-        <version>${project.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>solutions.lacus</groupId>
-        <artifactId>cnpj-fmt</artifactId>
-        <version>${project.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>solutions.lacus</groupId>
-        <artifactId>cnpj-gen</artifactId>
-        <version>${project.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>solutions.lacus</groupId>
-        <artifactId>cnpj-val</artifactId>
-        <version>${project.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>solutions.lacus</groupId>
-        <artifactId>cnpj-utils</artifactId>
-        <version>${project.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>solutions.lacus</groupId>
-        <artifactId>br-utils</artifactId>
-        <version>${project.version}</version>
-      </dependency>
       <dependency>
         <groupId>org.junit.jupiter</groupId>
         <artifactId>junit-jupiter</artifactId>

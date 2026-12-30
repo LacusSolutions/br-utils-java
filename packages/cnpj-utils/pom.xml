@@ -7,11 +7,12 @@
   <parent>
     <groupId>solutions.lacus</groupId>
     <artifactId>br-utils-parent</artifactId>
-    <version>0.0.1</version>
+    <version>0.0.2</version>
     <relativePath>../../pom.xml</relativePath>
   </parent>
 
   <artifactId>cnpj-utils</artifactId>
+  <version>0.0.1</version>
   <name>BR Utils - CNPJ Utilities</name>
   <description>Utilities to deal with CNPJ (Brazilian Business Tax ID)</description>
 
@@ -19,14 +20,17 @@
     <dependency>
       <groupId>solutions.lacus</groupId>
       <artifactId>cnpj-fmt</artifactId>
+      <version>0.0.1</version>
     </dependency>
     <dependency>
       <groupId>solutions.lacus</groupId>
       <artifactId>cnpj-gen</artifactId>
+      <version>0.0.1</version>
     </dependency>
     <dependency>
       <groupId>solutions.lacus</groupId>
       <artifactId>cnpj-val</artifactId>
+      <version>0.0.1</version>
     </dependency>
     <dependency>
       <groupId>org.junit.jupiter</groupId>
