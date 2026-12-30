@@ -1,1 +1,80 @@
-![under-construction](https://github.com/user-attachments/assets/dc5f2131-9dbd-4acb-8340-33f68f39ec6e)
+# BR Utils for the JVM
+
+Brazilian document utilities (CPF and CNPJ) for the JVM, published to Maven Central under the `solutions.lacus` namespace.
+
+> **Status:** early pre-release scaffold (`0.0.1`). Every package currently exports a placeholder `HelloWorld` class while the architecture and public APIs are defined.
+
+## Packages
+
+| Artifact | Description |
+| -------- | ----------- |
+| `solutions.lacus:utils` | Reusable utilities shared by the BR Utils packages |
+| `solutions.lacus:cpf-dv` | Utility to calculate check digits on CPF (Brazilian Individual Taxpayer ID) |
+| `solutions.lacus:cpf-fmt` | Utility to format CPF (Brazilian Individual Taxpayer ID) |
+| `solutions.lacus:cpf-gen` | Utility to generate valid CPF (Brazilian Individual Taxpayer ID) |
+| `solutions.lacus:cpf-val` | Utility to validate CPF (Brazilian Individual Taxpayer ID) |
+| `solutions.lacus:cpf-utils` | Utilities to deal with CPF (Brazilian Individual Taxpayer ID) |
+| `solutions.lacus:cnpj-dv` | Utility to calculate check digits on CNPJ (Brazilian Business Tax ID) |
+| `solutions.lacus:cnpj-fmt` | Utility to format CNPJ (Brazilian Business Tax ID) |
+| `solutions.lacus:cnpj-gen` | Utility to generate valid CNPJ (Brazilian Business Tax ID) |
+| `solutions.lacus:cnpj-val` | Utility to validate CNPJ (Brazilian Business Tax ID) |
+| `solutions.lacus:cnpj-utils` | Utilities to deal with CNPJ (Brazilian Business Tax ID) |
+| `solutions.lacus:br-utils` | Utilities to deal with Brazilian documents (CPF and CNPJ) |
+
+All artifacts share the `0.0.1` pre-release version. Dependency direction follows the other BR Utils repositories:
+
+```text
+utils → {cpf,cnpj}-dv, {cpf,cnpj}-fmt
+{utils, dv} → {cpf,cnpj}-{gen,val}
+{cpf,cnpj}-{fmt,gen,val} → {cpf,cnpj}-utils
+{cpf,cnpj}-utils → br-utils
+```
+
+## Usage
+
+Maven:
+
+```xml
+<dependency>
+  <groupId>solutions.lacus</groupId>
+  <artifactId>cpf-dv</artifactId>
+  <version>0.0.1</version>
+</dependency>
+```
+
+Gradle:
+
+```groovy
+implementation("solutions.lacus:cpf-dv:0.0.1")
+```
+
+## Development
+
+The monorepo uses Maven (`./mvnw`, wrapper pinned to Maven 3.9.16) with Java 17 as the compilation baseline. Shared build, compiler, test, source, Javadoc, and publishing configuration lives in the root `pom.xml`; each package is a module under `packages/<pkg>/`.
+
+```bash
+./mvnw verify                          # compile, test, and build source/Javadoc jars for all packages
+./mvnw -pl packages/cpf-dv -am test    # run one package and its upstream dependencies
+./mvnw clean verify
+```
+
+Source lives under `packages/<pkg>/src/main/java`, tests under `packages/<pkg>/src/test/java`. Do not add per-package copies of shared build configuration.
+
+## Publishing
+
+The `solutions.lacus` namespace is verified in the Sonatype Central Portal. The `release` profile signs artifacts with GPG, and the `central-publishing-maven-plugin` uploads the whole reactor as one bundle to Maven Central with auto-publishing enabled.
+
+Releases run manually through the `Release and Publish to Maven Central` GitHub Actions workflow (`.github/workflows/release.yml`), which requires these repository secrets:
+
+| Secret | Purpose |
+| ------ | ------- |
+| `MAVEN_CENTRAL_USERNAME` | Central Portal user-token username |
+| `MAVEN_CENTRAL_PASSWORD` | Central Portal user-token password |
+| `MAVEN_GPG_PRIVATE_KEY` | ASCII-armored GPG private key for signing |
+| `MAVEN_GPG_PASSPHRASE` | Passphrase for the GPG key |
+
+To release a new version, update `<version>` in the root `pom.xml` and in every `<parent>` block under `packages/*/pom.xml`, commit the bump, and dispatch the workflow from `main`. The workflow verifies the tag `v<version>` does not exist, deploys, and then creates the GitHub Release.
+
+## License
+
+[MIT](LICENSE)
