@@ -79,9 +79,16 @@ jobs:
             exit 1
           fi
 
+          ARTIFACT_PATH="${GROUP_ID//.//}/${ARTIFACT_ID}/${VERSION}/${ARTIFACT_ID}-${VERSION}.pom"
+
+          if curl -fsI --retry 3 --retry-delay 2 --max-time 15 "https://repo1.maven.org/maven2/$ARTIFACT_PATH" >/dev/null; then
+            echo "❌ $GROUP_ID:$ARTIFACT_ID:$VERSION is already published on Maven Central"
+            exit 1
+          fi
+
           PARENT_PATH="${PARENT_GROUP_ID//.//}/${PARENT_ARTIFACT_ID}/${PARENT_VERSION}/${PARENT_ARTIFACT_ID}-${PARENT_VERSION}.pom"
 
-          if curl -fsI --retry 3 --retry-delay 2 "https://repo1.maven.org/maven2/$PARENT_PATH" >/dev/null; then
+          if curl -fsI --retry 3 --retry-delay 2 --max-time 15 "https://repo1.maven.org/maven2/$PARENT_PATH" >/dev/null; then
             MODULES="packages/$PACKAGE_DIR"
             echo "Parent $PARENT_GROUP_ID:$PARENT_ARTIFACT_ID:$PARENT_VERSION is already published"
           else

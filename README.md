@@ -73,7 +73,7 @@ Releases run manually, one package at a time, through the `Release and Publish t
 | `MAVEN_GPG_PRIVATE_KEY` | ASCII-armored GPG private key for signing |
 | `MAVEN_GPG_PASSPHRASE` | Passphrase for the GPG key |
 
-The workflow takes the package directory name under `packages/` (for example `cpf-val`, `commons`, or `br-utils`). It reads the artifactId, version, and parent coordinates from that package's POM; rejects `-SNAPSHOT` versions and existing tags; deploys only that module (including the parent POM in the same bundle when its exact version is not yet on Central); and creates a GitHub Release tagged `<artifactId>@<version>`.
+The workflow takes the package directory name under `packages/` (for example `cpf-val`, `commons`, or `br-utils`). It reads the artifactId, version, and parent coordinates from that package's POM; rejects `-SNAPSHOT` versions, versions already published on Maven Central, and existing tags; deploys only that module (including the parent POM in the same bundle when its exact version is not yet on Central); and creates a GitHub Release tagged `<artifactId>@<version>`.
 
 To release a package:
 
