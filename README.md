@@ -64,7 +64,7 @@ Source lives under `packages/<pkg>/src/main/java`, tests under `packages/<pkg>/s
 
 The `solutions.lacus` namespace is verified in the Sonatype Central Portal. The `release` profile signs artifacts with GPG, and the `central-publishing-maven-plugin` uploads the whole reactor as one bundle to Maven Central with auto-publishing enabled.
 
-Releases run manually through the `Release and Publish to Maven Central` GitHub Actions workflow (`.github/workflows/release.yml`), which requires these repository secrets:
+Releases run manually through the `Release and Publish to Maven Central` GitHub Actions workflow (`.github/workflows/publish.yml`), which requires these repository secrets:
 
 | Secret | Purpose |
 | ------ | ------- |
