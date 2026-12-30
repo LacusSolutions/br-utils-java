@@ -22,7 +22,7 @@
     </dependency>
     <dependency>
       <groupId>solutions.lacus</groupId>
-      <artifactId>utils</artifactId>
+      <artifactId>br-utils-commons</artifactId>
     </dependency>
     <dependency>
       <groupId>org.junit.jupiter</groupId>

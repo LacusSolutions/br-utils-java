@@ -39,7 +39,7 @@
   </scm>
 
   <modules>
-    <module>packages/utils</module>
+    <module>packages/commons</module>
     <module>packages/cpf-dv</module>
     <module>packages/cpf-fmt</module>
     <module>packages/cpf-gen</module>
@@ -72,7 +72,7 @@
     <dependencies>
       <dependency>
         <groupId>solutions.lacus</groupId>
-        <artifactId>utils</artifactId>
+        <artifactId>br-utils-commons</artifactId>
         <version>${project.version}</version>
       </dependency>
       <dependency>

@@ -8,7 +8,7 @@ Brazilian document utilities (CPF and CNPJ) for the JVM, published to Maven Cent
 
 | Artifact | Description |
 | -------- | ----------- |
-| `solutions.lacus:utils` | Reusable utilities shared by the BR Utils packages |
+| `solutions.lacus:br-utils-commons` | Shared internals and utilities for the BR Utils packages |
 | `solutions.lacus:cpf-dv` | Utility to calculate check digits on CPF (Brazilian Individual Taxpayer ID) |
 | `solutions.lacus:cpf-fmt` | Utility to format CPF (Brazilian Individual Taxpayer ID) |
 | `solutions.lacus:cpf-gen` | Utility to generate valid CPF (Brazilian Individual Taxpayer ID) |
@@ -24,8 +24,8 @@ Brazilian document utilities (CPF and CNPJ) for the JVM, published to Maven Cent
 All artifacts share the `0.0.1` pre-release version. Dependency direction follows the other BR Utils repositories:
 
 ```text
-utils → {cpf,cnpj}-dv, {cpf,cnpj}-fmt
-{utils, dv} → {cpf,cnpj}-{gen,val}
+br-utils-commons → {cpf,cnpj}-dv, {cpf,cnpj}-fmt
+{br-utils-commons, {cpf,cnpj}-dv} → {cpf,cnpj}-{gen,val}
 {cpf,cnpj}-{fmt,gen,val} → {cpf,cnpj}-utils
 {cpf,cnpj}-utils → br-utils
 ```

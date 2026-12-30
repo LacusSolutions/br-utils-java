@@ -11,9 +11,9 @@
     <relativePath>../../pom.xml</relativePath>
   </parent>
 
-  <artifactId>utils</artifactId>
-  <name>BR Utils - Utils</name>
-  <description>Reusable utilities shared by the BR Utils packages</description>
+  <artifactId>br-utils-commons</artifactId>
+  <name>BR Utils - Commons</name>
+  <description>Shared internals and utilities for the BR Utils packages</description>
 
   <dependencies>
     <dependency>

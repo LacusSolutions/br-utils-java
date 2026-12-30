@@ -9,13 +9,13 @@ Early pre-release scaffold (`0.0.1`). Every package exports only a placeholder `
 ## Layout
 
 - `pom.xml`: parent POM (shared plugins, dependency management, Central publishing config).
-- `packages/<pkg>/`: one Maven module per package. `utils`, `cpf-*`, `cnpj-*`, `br-utils`.
+- `packages/<pkg>/`: one Maven module per package. `commons` (`br-utils-commons`), `cpf-*`, `cnpj-*`, `br-utils`.
 - Source: `packages/<pkg>/src/main/java/solutions/lacus/...`; tests: `packages/<pkg>/src/test/java/...`.
 - Each package mirrors the LICENSE at its root.
 
 ## Dependency direction
 
-`utils → {cpf,cnpj}-dv` and `utils → {cpf,cnpj}-fmt`; `{utils, dv} → {cpf,cnpj}-{gen,val}`; `{cpf,cnpj}-{fmt,gen,val} → {cpf,cnpj}-utils`; `{cpf,cnpj}-utils → br-utils`. Upstream modules must never depend on downstream ones. Check the sibling language repos in the workspace for domain semantics and parity expectations.
+`br-utils-commons → {cpf,cnpj}-dv` and `br-utils-commons → {cpf,cnpj}-fmt`; `{br-utils-commons, {cpf,cnpj}-dv} → {cpf,cnpj}-{gen,val}`; `{cpf,cnpj}-{fmt,gen,val} → {cpf,cnpj}-utils`; `{cpf,cnpj}-utils → br-utils`. Upstream modules must never depend on downstream ones. Check the sibling language repos in the workspace for domain semantics and parity expectations.
 
 ## Commands
 
