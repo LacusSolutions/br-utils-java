@@ -12,7 +12,7 @@
   </parent>
 
   <artifactId>cpf-utils</artifactId>
-  <version>0.0.1</version>
+  <version>0.0.2</version>
   <name>BR Utils - CPF Utilities</name>
   <description>Utilities to deal with CPF (Brazilian Individual Taxpayer ID)</description>
 
@@ -20,17 +20,17 @@
     <dependency>
       <groupId>solutions.lacus</groupId>
       <artifactId>cpf-fmt</artifactId>
-      <version>0.0.1</version>
+      <version>0.0.2</version>
     </dependency>
     <dependency>
       <groupId>solutions.lacus</groupId>
       <artifactId>cpf-gen</artifactId>
-      <version>0.0.1</version>
+      <version>0.0.2</version>
     </dependency>
     <dependency>
       <groupId>solutions.lacus</groupId>
       <artifactId>cpf-val</artifactId>
-      <version>0.0.1</version>
+      <version>0.0.2</version>
     </dependency>
     <dependency>
       <groupId>org.junit.jupiter</groupId>

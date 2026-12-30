@@ -12,7 +12,7 @@
   </parent>
 
   <artifactId>br-utils</artifactId>
-  <version>0.0.1</version>
+  <version>0.0.2</version>
   <name>BR Utils - Aggregator</name>
   <description>Utilities to deal with Brazilian documents (CPF and CNPJ)</description>
 
@@ -20,12 +20,12 @@
     <dependency>
       <groupId>solutions.lacus</groupId>
       <artifactId>cnpj-utils</artifactId>
-      <version>0.0.1</version>
+      <version>0.0.2</version>
     </dependency>
     <dependency>
       <groupId>solutions.lacus</groupId>
       <artifactId>cpf-utils</artifactId>
-      <version>0.0.1</version>
+      <version>0.0.2</version>
     </dependency>
     <dependency>
       <groupId>org.junit.jupiter</groupId>

@@ -12,7 +12,7 @@
   </parent>
 
   <artifactId>cpf-val</artifactId>
-  <version>0.0.1</version>
+  <version>0.0.2</version>
   <name>BR Utils - CPF Validator</name>
   <description>Utility to validate CPF (Brazilian Individual Taxpayer ID)</description>
 
@@ -20,12 +20,12 @@
     <dependency>
       <groupId>solutions.lacus</groupId>
       <artifactId>cpf-dv</artifactId>
-      <version>0.0.1</version>
+      <version>0.0.2</version>
     </dependency>
     <dependency>
       <groupId>solutions.lacus</groupId>
       <artifactId>br-utils-commons</artifactId>
-      <version>0.0.1</version>
+      <version>0.0.2</version>
     </dependency>
     <dependency>
       <groupId>org.junit.jupiter</groupId>
